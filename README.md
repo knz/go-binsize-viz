@@ -23,6 +23,21 @@ Apply tools in order (Python 3 required):
 
 5. open browser on http://localhost:8000/treemap_v3.html
 
+### Why does the treemap total differ from the file size?
+
+In size mode, the root shows the sum of the symbol sizes read from
+`go tool nm -size`. Percentages are relative to that sum. The visualizer
+never reads the original binary, so the total is not its length on disk.
+
+This applies to executables and shared libraries alike. For example, file
+headers, alignment padding and debug information can occupy space without
+a corresponding symbol. Conversely, symbols in zero-initialized storage
+can have a size without occupying that many bytes in the file.
+
+To check the calculation, compare the root with the sum of the sizes of
+defined symbols in your input. The bundled `example-data/helloworld/hello.symtab`
+contributes 1,266,148 bytes before display rounding.
+
 ### Using Docker
 
 For example:
